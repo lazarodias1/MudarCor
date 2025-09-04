@@ -1,0 +1,61 @@
+<html>
+    <head>
+        <style>
+            body { 
+                background: #f3f4f6;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                font-family: Arial, sans-serif;
+                gap: 20px;
+
+            }
+            h1{
+                font-size: 40px;
+                cursor: pointer;
+                padding: 18px;
+                border-radius:10px;
+                transition: color .2s, background .2s;
+            }
+            #resultado {
+                font-size: 18px;
+                padding: 10px 15px;
+                border: 1px solid #ccc;
+                border-radius:8px;
+                background: white;
+            }
+        </style>
+    </head>
+    <body>
+        <h1 id="titulo" >Clique em mim Lorena ;) </h1>
+        <div id= "resultado">A cor escolhida vai aparecer aqui </div>
+
+        <script>
+            const titulo = document.getElementById ("titulo")
+            const resultado = document.getElementById ("resultado")
+
+            function corAleatoria () {
+                return "#" + Math.floor (Math.random()* 16777215) .toString(16) .padStart (6, "0")
+                 }
+                
+                 titulo.addEventListener("click", ()=> {
+                    
+                    
+
+
+                    const corText = corAleatoria ()
+                    const corFundo = corAleatoria ()
+
+                    titulo.style.color = corText 
+                    titulo.style.background = corFundo
+
+                    resultado.textContent = `Cor do texto: ${corText} | Cor do fundo: ${corFundo}`;
+
+                 })
+
+        </script>
+
+    </body>
+</html>
